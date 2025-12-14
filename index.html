@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Đoán Số - Chơi Ngay!</title>
+    <style>
+        /* CSS tích hợp */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            width: 70px;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d9534f; /* Màu mặc định cho thông báo lỗi/gợi ý */
+        }
+
+        #message.correct {
+            color: #5cb85c; /* Màu xanh lá khi đúng */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Đoán Số Bí Ẩn!</h1>
+        <p>Tôi đã nghĩ ra một số từ 1 đến 100. Đoán xem đó là số nào?</p>
+        
+        <input type="number" id="guessInput" min="1" max="100">
+        <button onclick="checkGuess()">Thử</button>
+        
+        <div id="message"></div>
+    </div>
+
+    <!-- JavaScript tích hợp -->
+    <script>
+        // JS Logic của trò chơi Đoán số
+        const secretNumber = Math.floor(Math.random() * 100) + 1;
+        const guessInput = document.getElementById('guessInput');
+        const messageArea = document.getElementById('message');
+        let attempts = 0;
+
+        function checkGuess() {
+            const userGuess = parseInt(guessInput.value);
+            
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                setMessage("Vui lòng nhập một số hợp lệ từ 1 đến 100.", false);
+                return;
+            }
+
+            attempts++;
+
+            if (userGuess === secretNumber) {
+                setMessage(`Chúc mừng! Bạn đã đoán đúng số ${secretNumber} sau ${attempts} lần thử.`, true);
+                gameOver();
+            } else if (userGuess < secretNumber) {
+                setMessage("Số bạn đoán nhỏ quá! Thử lại nhé.", false);
+            } else {
+                setMessage("Số bạn đoán lớn quá! Thử lại nhé.", false);
+            }
+            
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        function setMessage(msg, isCorrect) {
+            messageArea.textContent = msg;
+            if (isCorrect) {
+                messageArea.classList.add('correct');
+            } else {
+                messageArea.classList.remove('correct');
+            }
+        }
+
+        function gameOver() {
+            guessInput.disabled = true;
+            document.querySelector('button').disabled = true;
+        }
+    </script>
+</body>
+</html>
